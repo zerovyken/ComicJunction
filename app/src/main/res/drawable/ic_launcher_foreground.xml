@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Stylized comic panel / book emblem -->
+    <path
+        android:fillColor="#7C6CFF"
+        android:pathData="M30,28 L52,28 L52,80 L30,74 C27.8,73.4 26,71.4 26,69 L26,33 C26,30.2 27.8,28 30,28 Z" />
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M56,28 L78,28 C80.2,28 82,30.2 82,33 L82,69 C82,71.4 80.2,73.4 78,74 L56,80 L56,28 Z" />
+    <!-- Subtle inner comic page lines -->
+    <path
+        android:fillColor="#0C0C12"
+        android:fillAlpha="0.35"
+        android:pathData="M33,38 L46,38 L46,43 L33,43 Z M33,48 L46,48 L46,53 L33,53 Z M33,58 L42,58 L42,63 L33,63 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.85"
+        android:pathData="M62,38 L75,38 L75,53 L62,53 Z M62,58 L75,58 L75,63 L62,63 Z" />
+</vector>

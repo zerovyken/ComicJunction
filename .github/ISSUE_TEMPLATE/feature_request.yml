@@ -1,0 +1,28 @@
+name: Feature Request
+description: Suggest a new feature or improvement for ComicJunction
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Idea
+      description: What problem does this solve or what would you like to see?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested Solution
+      description: Describe how you'd like the feature to behave.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Area
+      options:
+        - label: Reader (Panel Mode / WebView / Overlay)
+        - label: Downloads & Export
+        - label: Library / Discover / CLists
+        - label: Local Wi-Fi Web Server
+        - label: Settings / Updater
+        - label: Private Hub

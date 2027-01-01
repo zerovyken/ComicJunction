@@ -1,0 +1,223 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify signing secrets are configured
+        env:
+          KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$STORE_PASS" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASS" ]; then
+            echo "::error::Missing release signing secrets (RELEASE_KEYSTORE_BASE64, RELEASE_STORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD)."
+            exit 1
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Decode release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          mkdir -p keystore
+          chmod 700 keystore
+          echo "$KEYSTORE_B64" | base64 -d > keystore/comicjunction-release.jks
+          chmod 600 keystore/comicjunction-release.jks
+          cat > keystore/keystore.properties <<EOF
+          storeFile=${GITHUB_WORKSPACE}/keystore/comicjunction-release.jks
+          storePassword=${STORE_PASS}
+          keyAlias=${KEY_ALIAS}
+          keyPassword=${KEY_PASS}
+          EOF
+          chmod 600 keystore/keystore.properties
+
+      - name: Run unit tests & build signed release APK
+        run: ./gradlew --no-daemon testDebugUnitTest assembleRelease
+
+      - name: Prepare release artifacts & SHA-256
+        id: meta
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          APK_NAME="ComicJunction-${TAG}-release.apk"
+          ZIP_NAME="ComicJunction-${TAG}-source.zip"
+          cp app/build/outputs/apk/release/app-release.apk "$APK_NAME"
+          SHA256="$(sha256sum "$APK_NAME" | awk '{print $1}')"
+          SIZE="$(stat -c%s "$APK_NAME")"
+          echo "${SHA256}  ${APK_NAME}" > "${APK_NAME}.sha256"
+          git archive --format=zip --output="$ZIP_NAME" HEAD
+          VERSION_CODE="$(grep -E 'versionCode\s*=\s*[0-9]+' app/build.gradle.kts | head -n1 | grep -oE '[0-9]+')"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
+          echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
+          echo "size=${SIZE}" >> "$GITHUB_OUTPUT"
+
+          # Warn if version.json drifts from the built APK metadata.
+          MANIFEST_SHA="$(jq -r '.sha256 // ""' version.json 2>/dev/null || echo "")"
+          MANIFEST_SIZE="$(jq -r '.sizeBytes // ""' version.json 2>/dev/null || echo "")"
+          MANIFEST_CODE="$(jq -r '.versionCode // ""' version.json 2>/dev/null || echo "")"
+          if [ "$MANIFEST_SHA" != "$SHA256" ] || [ "$MANIFEST_SIZE" != "$SIZE" ] || [ "$MANIFEST_CODE" != "$VERSION_CODE" ]; then
+            echo "::warning::version.json does not match built APK (sha256/sizeBytes/versionCode). See job summary for exact values to update."
+          fi
+          {
+            echo "### Release Artifact Metadata (\`${TAG}\`)"
+            echo "- **APK:** \`${APK_NAME}\`"
+            echo "- **versionCode:** \`${VERSION_CODE}\`"
+            echo "- **sizeBytes:** \`${SIZE}\`"
+            echo "- **sha256:** \`${SHA256}\`"
+            echo "- **VirusTotal:** https://www.virustotal.com/gui/file/${SHA256}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Scan release APK with VirusTotal
+        id: vt
+        continue-on-error: true
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+          SHA256: ${{ steps.meta.outputs.sha256 }}
+        run: |
+          VT_URL="https://www.virustotal.com/gui/file/${SHA256}"
+          echo "url=${VT_URL}" >> "$GITHUB_OUTPUT"
+
+          if [ -z "$VT_API_KEY" ]; then
+            echo "::notice::VT_API_KEY secret is not configured; skipping automated VirusTotal scan."
+            echo "summary=Skipped (add \`VT_API_KEY\` secret to enable automated scans)." >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Check if VirusTotal already has a completed report for this exact SHA-256.
+          EXISTING_CODE="$(curl -sS -o /tmp/vt-file.json -w "%{http_code}" \
+            -H "x-apikey: ${VT_API_KEY}" \
+            "https://www.virustotal.com/api/v3/files/${SHA256}" || echo "000")"
+
+          STATS_JSON=""
+          if [ "$EXISTING_CODE" = "200" ]; then
+            STATS_JSON="$(jq -c '.data.attributes.last_analysis_stats // empty' /tmp/vt-file.json)"
+          fi
+
+          if [ -z "$STATS_JSON" ]; then
+            UPLOAD_CODE="$(curl -sS -o /tmp/vt-upload.json -w "%{http_code}" \
+              -X POST \
+              -H "x-apikey: ${VT_API_KEY}" \
+              -F "file=@${APK_NAME}" \
+              "https://www.virustotal.com/api/v3/files" || echo "000")"
+
+            if [ "$UPLOAD_CODE" != "200" ]; then
+              echo "::warning::VirusTotal upload returned HTTP ${UPLOAD_CODE}."
+              echo "summary=Pending ([view permalink](${VT_URL}))." >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            ANALYSIS_ID="$(jq -r '.data.id // empty' /tmp/vt-upload.json)"
+            if [ -z "$ANALYSIS_ID" ]; then
+              echo "::warning::VirusTotal upload did not return an analysis ID."
+              echo "summary=Pending ([view permalink](${VT_URL}))." >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            # Poll every 30s for up to 8 minutes (stays well within VT free-tier 4 req/min limit).
+            for attempt in $(seq 1 16); do
+              sleep 30
+              POLL_CODE="$(curl -sS -o /tmp/vt-analysis.json -w "%{http_code}" \
+                -H "x-apikey: ${VT_API_KEY}" \
+                "https://www.virustotal.com/api/v3/analyses/${ANALYSIS_ID}" || echo "000")"
+              if [ "$POLL_CODE" != "200" ]; then
+                echo "VT poll attempt ${attempt} returned HTTP ${POLL_CODE}; continuing..."
+                continue
+              fi
+              STATUS="$(jq -r '.data.attributes.status // ""' /tmp/vt-analysis.json)"
+              echo "VT poll attempt ${attempt}: status=${STATUS}"
+              if [ "$STATUS" = "completed" ]; then
+                STATS_JSON="$(jq -c '.data.attributes.stats // empty' /tmp/vt-analysis.json)"
+                break
+              fi
+            done
+          fi
+
+          if [ -z "$STATS_JSON" ]; then
+            echo "::warning::VirusTotal scan did not finish before timeout."
+            echo "summary=Scan in progress — [View report](${VT_URL})" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          MAL="$(echo "$STATS_JSON" | jq -r '.malicious // 0')"
+          SUSP="$(echo "$STATS_JSON" | jq -r '.suspicious // 0')"
+          HARM="$(echo "$STATS_JSON" | jq -r '.harmless // 0')"
+          UNDET="$(echo "$STATS_JSON" | jq -r '.undetected // 0')"
+          TOTAL=$((MAL + SUSP + HARM + UNDET))
+
+          if [ "$MAL" -gt 0 ] || [ "$SUSP" -gt 0 ]; then
+            echo "::warning::VirusTotal reported ${MAL} malicious and ${SUSP} suspicious out of ${TOTAL} engines. Review: ${VT_URL}"
+          fi
+
+          SUMMARY="**${MAL} / ${TOTAL}** detections (${SUSP} suspicious) — [View live VirusTotal report](${VT_URL})"
+          echo "summary=${SUMMARY}" >> "$GITHUB_OUTPUT"
+          echo "### VirusTotal Scan" >> "$GITHUB_STEP_SUMMARY"
+          echo "- ${SUMMARY}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build release notes with verification info
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+          SHA256: ${{ steps.meta.outputs.sha256 }}
+          VT_SUMMARY: ${{ steps.vt.outputs.summary }}
+        run: |
+          if [ -f "changelogs/${TAG}.md" ]; then
+            cat "changelogs/${TAG}.md" > release-body.md
+          else
+            printf "# ComicJunction %s\n" "$TAG" > release-body.md
+          fi
+          {
+            echo ""
+            echo "## Verification"
+            echo "- **SHA-256 (\`${APK_NAME}\`):** \`${SHA256}\`"
+            if [ -n "$VT_SUMMARY" ]; then
+              echo "- **VirusTotal:** ${VT_SUMMARY}"
+            else
+              echo "- **VirusTotal:** https://www.virustotal.com/gui/file/${SHA256}"
+            fi
+          } >> release-body.md
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ComicJunction ${{ steps.meta.outputs.tag }}
+          body_path: release-body.md
+          files: |
+            ${{ steps.meta.outputs.apk_name }}
+            ${{ steps.meta.outputs.apk_name }}.sha256
+            ${{ steps.meta.outputs.zip_name }}
+
+      - name: Clean up temporary keystore & scan files
+        if: always()
+        run: rm -rf keystore /tmp/vt-file.json /tmp/vt-upload.json /tmp/vt-analysis.json release-body.md

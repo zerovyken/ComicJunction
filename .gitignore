@@ -1,0 +1,15 @@
+# Gradle & Android Studio
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+
+# Release signing secrets — keep safe offline!
+keystore/
+*.jks
+*.keystore
+keystore.properties
+
+# Kotlin compiler logs
+.kotlin/

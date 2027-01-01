@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ComicJunction — Android Comic &amp; Manhwa Reader</title>
+  <meta name="description" content="A 2.28 MB Android reader for manhwa, manga, and webcomics. No ads, no trackers." />
+  <meta property="og:title" content="ComicJunction — Android Comic &amp; Manhwa Reader" />
+  <meta property="og:description" content="2.28 MB universal APK. No ads, no trackers." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="screenshots/library.jpg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("cj-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="ComicJunction home">
+        <svg class="brand-mark" viewBox="0 0 108 108" aria-hidden="true">
+          <rect width="108" height="108" rx="26" fill="#17171B" />
+          <path fill="#7C6CFF" d="M30,28 L52,28 L52,80 L30,74 C27.8,73.4 26,71.4 26,69 L26,33 C26,30.2 27.8,28 30,28 Z" />
+          <path fill="#A78BFA" d="M56,28 L78,28 C80.2,28 82,30.2 82,33 L82,69 C82,71.4 80.2,73.4 78,74 L56,80 L56,28 Z" />
+          <path fill="#0C0C12" fill-opacity="0.35" d="M33,38 L46,38 L46,43 L33,43 Z M33,48 L46,48 L46,53 L33,53 Z M33,58 L42,58 L42,63 L33,63 Z" />
+          <path fill="#FFFFFF" fill-opacity="0.88" d="M62,38 L75,38 L75,53 L62,53 Z M62,58 L75,58 L75,63 L62,63 Z" />
+        </svg>
+        <span>ComicJunction</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#private-hub">Private Hub</a>
+        <a href="#install">Install &amp; Verify</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm" id="nav-download-btn" href="https://github.com/zerovyken/ComicJunction/releases/latest">Download APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Read comics cleanly, online or offline.</h1>
+          <p class="hero-lead">
+            A 2.28 MB Android reader for manhwa, manga, and webcomics. No ads, no trackers.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" id="hero-download-btn" href="https://github.com/zerovyken/ComicJunction/releases/latest">
+              Download v3.0.0 APK
+            </a>
+            <a class="btn btn-secondary" id="hero-github-btn" href="https://github.com/zerovyken/ComicJunction">
+              View Source on GitHub
+            </a>
+          </div>
+          <ul class="hero-meta" aria-label="Release details">
+            <li><strong id="hero-size-meta">2.28 MB</strong> APK</li>
+            <li><strong>Android 8.0+</strong></li>
+            <li><strong>GPL-3.0</strong></li>
+            <li><strong id="hero-vt-meta">0 / 68</strong> VirusTotal</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-label="App preview screenshots">
+          <div class="device-frame device-back" role="button" tabindex="0" data-lightbox-src="screenshots/reader.jpg" data-lightbox-caption="Panel Mode reader (Pepper&amp;Carrot Ep. 3 by David Revoy, CC-BY 4.0)">
+            <img src="screenshots/reader.jpg" alt="ComicJunction Panel Mode reader displaying Pepper&amp;Carrot Episode 3" loading="eager" />
+          </div>
+          <div class="device-frame device-front" role="button" tabindex="0" data-lightbox-src="screenshots/library.jpg" data-lightbox-caption="Library grid">
+            <img src="screenshots/library.jpg" alt="ComicJunction main library showing Mini Fantasy Theatre and Pepper&amp;Carrot" loading="eager" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Features</p>
+          <h2>What's inside.</h2>
+          <p>2.28 MB universal APK. No ads, no trackers.</p>
+        </div>
+
+        <div class="feature-grid reveal">
+          <article class="feature-item">
+            <span class="feature-num">01</span>
+            <h3>Ad-Free Reading</h3>
+            <p>Native Panel Mode and WebView with AdBlock, Night Mode, AMOLED Black, Auto-Scroll, and Volume Key Navigation.</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-num">02</span>
+            <h3>Offline Downloads</h3>
+            <p>Background chapter queue with quality presets and persistent progress.</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-num">03</span>
+            <h3>Comic Lists (CList)</h3>
+            <p>Group series into custom Comic Lists (CLists) with your own tags.</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-num">04</span>
+            <h3>Discover &amp; Sync</h3>
+            <p>Browse MangaDex, AniList, and MangaUpdates, find covers online, and check your reading list for new chapters.</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-num">05</span>
+            <h3>Wi-Fi Web Reader</h3>
+            <p>Read your library and saved chapters from a PC or tablet on local Wi-Fi.</p>
+          </article>
+          <article class="feature-item">
+            <span class="feature-num">06</span>
+            <h3>Backups &amp; Updates</h3>
+            <p>Export or restore your library and settings. Built-in updates with SHA-256 verification.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Screenshots</p>
+          <h2>Screenshots.</h2>
+          <p>Real device captures on Android.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter screenshots by category">
+          <button class="filter-btn active" type="button" data-filter="all" id="filter-all">All (8)</button>
+          <button class="filter-btn" type="button" data-filter="library" id="filter-library">Library</button>
+          <button class="filter-btn" type="button" data-filter="reading" id="filter-reading">Reading</button>
+          <button class="filter-btn" type="button" data-filter="offline" id="filter-offline">Offline</button>
+          <button class="filter-btn" type="button" data-filter="settings" id="filter-settings">Settings</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="shot-card" data-category="library" tabindex="0" role="button" data-lightbox-src="screenshots/library.jpg" data-lightbox-caption="Library">
+            <div class="shot-img-wrap"><img src="screenshots/library.jpg" alt="ComicJunction Library screen" loading="eager" /></div>
+            <figcaption class="shot-caption"><strong>Library</strong><span>Reading status &amp; quick actions</span></figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="reading" tabindex="0" role="button" data-lightbox-src="screenshots/reader.jpg" data-lightbox-caption="Panel Reader (Pepper&amp;Carrot Ep. 3)">
+            <div class="shot-img-wrap"><img src="screenshots/reader.jpg" alt="ComicJunction Panel Mode reader" loading="eager" /></div>
+            <figcaption class="shot-caption"><strong>Panel Reader</strong><span>Night mode &amp; WebView toggle</span></figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="offline" tabindex="0" role="button" data-lightbox-src="screenshots/download-manager.jpg" data-lightbox-caption="Download Manager">
+            <div class="shot-img-wrap"><img src="screenshots/download-manager.jpg" alt="ComicJunction Download Manager sheet" loading="eager" /></div>
+            <figcaption class="shot-caption"><strong>Download Manager</strong><span>Active, failed &amp; saved tabs</span></figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="settings" tabindex="0" role="button" data-lightbox-src="screenshots/settings-hub.jpg" data-lightbox-caption="Settings Hub">
+            <div class="shot-img-wrap"><img src="screenshots/settings-hub.jpg" alt="ComicJunction nested Settings hub" loading="eager" /></div>
+            <figcaption class="shot-caption"><strong>Settings Hub</strong><span>7 nested categories</span></figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="offline" tabindex="0" role="button" data-lightbox-src="screenshots/save-offline.jpg" data-lightbox-caption="Save Offline">
+            <div class="shot-img-wrap"><img src="screenshots/save-offline.jpg" alt="Save Offline chapter range sheet" loading="eager" /></div>
+            <figcaption class="shot-caption"><strong>Save Offline</strong><span>Quality &amp; batch range</span></figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="offline" tabindex="0" role="button" data-lightbox-src="screenshots/offline-library.jpg" data-lightbox-caption="Offline Library">
+            <div class="shot-img-wrap"><img src="screenshots/offline-library.jpg" alt="Offline Library filter view" loading="eager" /></div>
+            <figcaption class="shot-caption"><strong>Offline Library</strong><span>Saved badges &amp; CLists</span></figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="library" tabindex="0" role="button" data-lightbox-src="screenshots/add-series.jpg" data-lightbox-caption="Add Series">
+            <div class="shot-img-wrap"><img src="screenshots/add-series.jpg" alt="Add series dialog with search and paste" loading="eager" /></div>
+            <figcaption class="shot-caption"><strong>Add Series</strong><span>Search or paste URL</span></figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="settings" tabindex="0" role="button" data-lightbox-src="screenshots/about-updates.jpg" data-lightbox-caption="About &amp; Updates">
+            <div class="shot-img-wrap"><img src="screenshots/about-updates.jpg" alt="About and Updates settings screen" loading="eager" /></div>
+            <figcaption class="shot-caption"><strong>About &amp; Updates</strong><span>Checks &amp; release notes</span></figcaption>
+          </figure>
+        </div>
+
+        <p class="gallery-credit">
+          Artwork in screenshots features <em>Pepper&amp;Carrot</em> (CC-BY 4.0) and <em>Mini Fantasy Theatre</em> (CC-BY-SA 4.0) by <a href="https://www.peppercarrot.com/" target="_blank" rel="noopener">David Revoy</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="private-hub">
+      <div class="container">
+        <div class="private-panel reveal">
+          <div>
+            <p class="section-kicker">Private Hub</p>
+            <h2>Separate, encrypted space.</h2>
+            <p>
+              Encrypted locally; downloads stay in RAM and clear on lock.
+            </p>
+          </div>
+
+          <div class="sequence-box">
+            <p class="sequence-label">Default unlock on Library</p>
+            <div class="sequence-steps" aria-label="Default unlock sequence">
+              <span class="seq-step">Long-press Logo</span>
+              <span class="seq-arrow" aria-hidden="true">→</span>
+              <span class="seq-step">Filter: Completed</span>
+              <span class="seq-arrow" aria-hidden="true">→</span>
+              <span class="seq-step">Filter: Reading</span>
+            </div>
+            <p class="sequence-note">Within 5 seconds. Customizable in Private Settings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Install &amp; Verify</p>
+          <h2>Install &amp; verify.</h2>
+          <p>Single universal APK for Android 8.0+.</p>
+        </div>
+
+        <div class="install-grid reveal">
+          <div>
+            <ol class="install-steps">
+              <li>
+                <div>
+                  <strong>Download the APK</strong>
+                  <span>Grab <code>ComicJunction-v3.0.0-release.apk</code> (2.28 MB) from GitHub Releases.</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Install on Android 8.0+</strong>
+                  <span>Updates install over older builds without losing your library.</span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Update settings</strong>
+                  <span>Toggle checks anytime in <strong>Settings → About &amp; Updates</strong>.</span>
+                </div>
+              </li>
+            </ol>
+
+            <p class="disclaimer">
+              ComicJunction is a reader and tracker app. It does not host or distribute comics.
+            </p>
+          </div>
+
+          <div class="verify-card">
+            <div class="verify-head">
+              <h3>Verify your download</h3>
+              <a class="vt-score" id="vt-badge" href="https://github.com/zerovyken/ComicJunction/releases/latest" target="_blank" rel="noopener">VirusTotal 0 / 68</a>
+            </div>
+
+            <span class="checksum-label" id="checksum-label">SHA-256 (ComicJunction-v3.0.0-release.apk)</span>
+            <div class="checksum-row">
+              <pre class="checksum-value" id="sha256-value">e552585b7e1336556ea2eb552e53db1d35764fd971355c0b0102d6449b03f436</pre>
+              <button class="copy-btn" id="copy-sha256" type="button">Copy</button>
+            </div>
+            <a class="vt-live-link hidden" id="vt-report-link" href="https://github.com/zerovyken/ComicJunction/releases/latest" target="_blank" rel="noopener">View live VirusTotal report ↗</a>
+
+            <button class="vt-thumb" type="button" data-lightbox-src="screenshots/virustotal.jpg" data-lightbox-caption="VirusTotal scan report (previous build 47): 0 of 68 detections">
+              <img src="screenshots/virustotal.jpg" alt="VirusTotal report showing 0 out of 68 detections" loading="eager" />
+              <span class="vt-thumb-caption">
+                <span>VirusTotal scan screenshot (prev. build)</span>
+                <span>Expand ↗</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ComicJunction · Released under the GPL-3.0 License</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://github.com/zerovyken/ComicJunction/releases/latest">Releases</a>
+        <a href="https://github.com/zerovyken/ComicJunction">Source Code</a>
+        <a href="https://github.com/zerovyken/ComicJunction/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/zerovyken/ComicJunction/blob/main/LICENSE">License</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous screenshot">‹</button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next screenshot">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ComicJunction</string>
+    <string name="tracker_channel_name">Chapter Tracker</string>
+    <string name="tracker_channel_description">Persistent silent notification for tracking your current manhwa chapter.</string>
+</resources>
