@@ -2,7 +2,7 @@
   "versionName": "3.0.0",
   "versionCode": 49,
   "apkUrl": "https://github.com/zerovyken/ComicJunction/releases/download/v3.0.0/ComicJunction-v3.0.0-release.apk",
-  "sha256": "e552585b7e1336556ea2eb552e53db1d35764fd971355c0b0102d6449b03f436",
+  "sha256": "46247121b9b3ba5add651bb5b775e305da9c56d4540c223034da49478099bf2e",
   "sizeBytes": 2389876,
   "changelog": [
     "Ad-free reading in native Panel Mode and WebView with AdBlock, Night Mode, AMOLED Black, Auto-Scroll, and Volume Key Navigation.",
@@ -12,7 +12,7 @@
     "Encrypted Private Hub with RAM-only downloads that clear on lock, plus built-in updates with SHA-256 verification."
   ],
   "releaseUrl": "https://github.com/zerovyken/ComicJunction/releases/tag/v3.0.0",
-  "publishedAt": "2026-12-30",
+  "publishedAt": "2027-01-01",
   "isPrerelease": false,
   "isMandatory": false,
   "minSupportedVersionCode": 0
