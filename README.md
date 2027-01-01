@@ -34,7 +34,7 @@ A **2.28 MB** Android reader for manhwa, manga, and webcomics. No ads, no tracke
 </table>
 <p align="center">
   <img src="docs/screenshots/virustotal.jpg" width="420" alt="VirusTotal 0 of 68 scan" /><br/>
-  <sub><b>VirusTotal:</b> 0 / 68 security vendors flagged <code>ComicJunction-v3.0.0-release.apk</code> (previous build 47; releases include live scan links).</sub>
+  <sub><b>VirusTotal:</b> 0 / 68 security vendors flagged <code>ComicJunction-v3.0.0-release.apk</code> (<a href="https://www.virustotal.com/gui/file/46247121b9b3ba5add651bb5b775e305da9c56d4540c223034da49478099bf2e">live report</a>).</sub>
 </p>
 </details>
 
